@@ -2,6 +2,8 @@
 
 A standard Kotlin Gradle project for AoC template solutions and tests. This comes with a built in Gradle wrapper, so no need to install Gradle
 
+The build requires JDK 27. Kotlin and Java bytecode target JVM 26, the highest target supported by Kotlin 2.4.21.
+
 ## Running Tests
 
 Simply run
