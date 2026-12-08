@@ -48,7 +48,7 @@ object Day05 {
 
     fun reachableNumbers(maxButtonsPressed: Int = 99, valueValid: (Int) -> Boolean = { true }): Set<Int> {
       val reachable = mutableSetOf(0)
-      repeat(maxButtonsPressed) { times ->
+      for (times in 0..<maxButtonsPressed) {
         val newReachable = mutableSetOf<Int>()
         val possibleButtons = if (times == 0) buttons.filter { it.canStartWith } else buttons
         possibleButtons.forEach { button ->
@@ -59,7 +59,9 @@ object Day05 {
             }
           }
         }
-        reachable.addAll(newReachable)
+        if (!reachable.addAll(newReachable)) {
+          break
+        }
       }
       return reachable
     }
